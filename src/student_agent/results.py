@@ -1,4 +1,4 @@
-"""Append one line per `day26 run` to results/runs.csv: the numbers the report cites."""
+"""Append one line per `day24 run` to results/runs.csv: the numbers the report cites."""
 
 from __future__ import annotations
 

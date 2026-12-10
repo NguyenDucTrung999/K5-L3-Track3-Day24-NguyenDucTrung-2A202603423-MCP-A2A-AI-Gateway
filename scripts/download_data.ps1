@@ -1,30 +1,30 @@
-﻿# Tải dữ liệu bài Day 26 và dựng mock-data\world.json (Windows PowerShell).
+﻿# Tải dữ liệu bài Day 24 và dựng mock-data\world.json (Windows PowerShell).
 #   powershell -ExecutionPolicy Bypass -File scripts\download_data.ps1
 #
 # 1. Bộ case + phần bổ sung của khoá học (GitHub Releases).
 # 2. Bộ Olist gốc từ Kaggle (olistbr/brazilian-ecommerce) vào data\olist\.
-# 3. Ghép thành mock-data\world.json (day26 build-world) và kiểm tra.
+# 3. Ghép thành mock-data\world.json (day24 build-world) và kiểm tra.
 # Token Kaggle: https://www.kaggle.com/settings/api -> "Generate New Token" (README, Bước 0).
 $ErrorActionPreference = "Stop"
 
 $DataVersion = "v2"
 $Asset = "day26-cases-$DataVersion.zip"
 $Sha256 = "4cc6a3072af3b3861f39dc15b097fc62b4fe7d33c31b3f5a14f904fa545843cd"
-$Url = "https://github.com/VinUni-AI20k/K5-L3-Track3-Day26-MCP-A2A-AI-Gateway/releases/download/data-$DataVersion/$Asset"
+$Url = "https://github.com/VinUni-AI20k/K5-L3-Track3-Day24-MCP-A2A-AI-Gateway/releases/download/data-$DataVersion/$Asset"
 $KaggleDataset = "olistbr/brazilian-ecommerce"
 
 $Root = Split-Path -Parent $PSScriptRoot
 $Scripts = Join-Path $Root ".venv\Scripts"
 $Python = Join-Path $Scripts "python.exe"
-$Day26 = Join-Path $Scripts "day26.exe"
+$Day24 = Join-Path $Scripts "day24.exe"
 $Kaggle = Join-Path $Scripts "kaggle.exe"
 $OlistDir = Join-Path $Root "data\olist"
 $Needed = "olist_orders_dataset.csv", "olist_order_items_dataset.csv",
           "olist_order_payments_dataset.csv", "olist_customers_dataset.csv",
           "olist_sellers_dataset.csv", "olist_products_dataset.csv"
 
-if (-not (Test-Path $Day26)) {
-    throw "Chưa thấy .venv\Scripts\day26.exe. Chạy: .\.venv\Scripts\python.exe -m pip install -e `".[dev]`""
+if (-not (Test-Path $Day24)) {
+    throw "Chưa thấy .venv\Scripts\day24.exe. Chạy: .\.venv\Scripts\python.exe -m pip install -e `".[dev]`""
 }
 if (-not (Test-Path $Kaggle)) {
     Write-Host "Cài Kaggle CLI ..."
@@ -93,7 +93,7 @@ if (Test-Olist) {
 Write-Host "[3/3] Ghép Olist + phần bổ sung -> mock-data\world.json ..."
 Push-Location $Root
 try {
-    & $Day26 build-world --olist data/olist
-    if ($LASTEXITCODE -ne 0) { throw "day26 build-world lỗi." }
-    & $Day26 validate-inputs
+    & $Day24 build-world --olist data/olist
+    if ($LASTEXITCODE -ne 0) { throw "day24 build-world lỗi." }
+    & $Day24 validate-inputs
 } finally { Pop-Location }

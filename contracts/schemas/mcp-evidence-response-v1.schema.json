@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://day26.vinaction.local/contracts/mcp-evidence-response-v1.schema.json",
-  "title": "Day26 MCP evidence response V1",
+  "$id": "https://day24.vinaction.local/contracts/mcp-evidence-response-v1.schema.json",
+  "title": "Day24 MCP evidence response V1",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "evidence_ref", "result_hash", "domain", "data"],
   "properties": {
-    "schema_version": {"const": "day26-mcp-evidence-v1"},
+    "schema_version": {"const": "day24-mcp-evidence-v1"},
     "evidence_ref": {
       "type": "string",
       "pattern": "^ev_[A-Za-z0-9_-]{20,96}$"

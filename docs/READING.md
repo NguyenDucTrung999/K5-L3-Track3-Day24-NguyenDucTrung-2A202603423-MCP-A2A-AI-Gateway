@@ -1,4 +1,4 @@
-# Đọc thêm Day 26 · Track 3
+# Đọc thêm Day 24 · Track 3
 
 Đánh dấu **[lab]** là tài liệu mà code của lab dùng trực tiếp. Còn lại để đọc nền.
 

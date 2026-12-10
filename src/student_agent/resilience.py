@@ -31,7 +31,7 @@ class ErrorKind(StrEnum):
 
 PERMANENT_KINDS = frozenset({ErrorKind.NOT_FOUND, ErrorKind.INVALID_REQUEST})
 
-# Update these after reading the real server's error messages (`day26 run` prints failures).
+# Update these after reading the real server's error messages (`day24 run` prints failures).
 TRANSIENT_MARKERS = (
     "timeout", "timed out", "temporarily", "unavailable", "rate limit", "too many requests",
     "429", "502", "503", "504", "try again", "connection", "overloaded",

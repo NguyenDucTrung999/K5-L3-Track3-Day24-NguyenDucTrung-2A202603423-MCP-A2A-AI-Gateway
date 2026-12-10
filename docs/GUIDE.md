@@ -1,4 +1,4 @@
-# Hướng dẫn làm bài · Day 26 · Track 3
+# Hướng dẫn làm bài · Day 24 · Track 3
 
 Tài liệu này đi từ đề bài tới một `solve_case` chạy được. Đọc phần
 [Kiến trúc hệ thống](../README.md#kiến-trúc-hệ-thống) trong README trước để có bức tranh chung.
@@ -25,7 +25,7 @@ Mọi kết luận phải dựa trên evidence lấy qua MCP.
 
 ```json
 {
-  "schema_version": "day26-l3a-output-v2",
+  "schema_version": "day24-l3a-output-v2",
   "case_id": "L3A_MOCK_030",
   "assessment": {"primary_issue": "<1 trong 11 loại>", "case_status": "action_required | no_action | needs_investigation", "confidence": 0.0},
   "affected_entities": {"order_ids": [], "item_ids": [], "seller_ids": [], "payment_references": [], "shipment_ids": []},
@@ -44,14 +44,14 @@ Mọi kết luận phải dựa trên evidence lấy qua MCP.
 }
 ```
 
-`day26 validate` báo ngay field nào sai schema.
+`day24 validate` báo ngay field nào sai schema.
 
 ## 2. Mười một loại vấn đề
 
 | `primary_issue` | Nghĩa | Evidence cần xem | `get_policy(topic)` |
 |---|---|---|---|
 | `canceled_order_paid` | Đơn đã huỷ nhưng tiền đã bị trừ | order (trạng thái), payment | `refund` |
-| `unavailable_order_paid` | Hàng hết, đơn không giao được, tiền đã bị trừ | order, item, seller, payment | `refund` |
+| `unavailable_order_paid` | Hàng hết, đơn không giao được, tiền đã bị trừ | order, item, payment (seller nếu có item) | `refund` |
 | `late_delivery_seller` | Giao trễ vì seller bàn giao cho hãng vận chuyển muộn | order, item (`shipping_limit_date`), shipment | `late_delivery` |
 | `late_delivery_logistics` | Giao trễ dù seller bàn giao đúng hạn | order, item, shipment | `late_delivery` |
 | `valid_split_payment` | Nhiều lần trừ tiền nhưng hợp lệ (trả nhiều phần) | payment, item | `payments` |
@@ -67,11 +67,18 @@ cặp dễ nhầm:
 
 - `valid_split_payment` / `duplicate_charge` / `payment_mismatch`: cả ba đều "nhiều lần trừ tiền".
   So tổng các lần capture với tiền hàng + phí ship, và xem `authorization_id`.
-- `late_delivery_seller` / `late_delivery_logistics`: so thời điểm bàn giao cho hãng vận chuyển với
-  `shipping_limit_date` của item.
+- `late_delivery_seller` / `late_delivery_logistics` (chỉ xét khi đơn đã trễ): so **thời điểm**
+  `handed_to_carrier_at` với `shipping_limit_date` muộn nhất của các item, tính cả ngày **và giờ**.
+  Bàn giao sau thời điểm đó, kể cả cùng ngày nhưng muộn giờ, là lỗi seller; ngược lại là lỗi hãng
+  vận chuyển.
 - `unsupported_claim` / `insufficient_evidence`: cái trước là **có** evidence và evidence nói ngược
   lời khách; cái sau là **không có** evidence để kết luận.
-- Trễ tính theo **ngày lịch**, không theo giờ.
+- Đơn có giao trễ tới khách hay không thì tính theo **ngày lịch**: so ngày của `delivered_at` với
+  ngày của `estimated_delivery_date`, không so giờ. Quy tắc ngày lịch này không áp cho mốc bàn
+  giao ở trên.
+- `unavailable_order_paid`: đơn loại này thường trả `items: []`, nên không có `seller_id`. Khi đó
+  để `seller_ids` rỗng, không gọi `get_seller` với id đoán; kết quả `items: []` vẫn là evidence
+  trích dẫn được.
 
 ## 3. Xung đột nguồn dữ liệu
 
@@ -154,14 +161,19 @@ Kiểm không qua thì **hạ cấp** kết luận, không cố "sửa" cho đ�
 
 ## 7. Cách làm từng vòng
 
-1. Viết order agent + nhánh `insufficient_evidence`, chạy `day26 run`, `day26 validate`.
+1. Viết order agent + nhánh `insufficient_evidence`, chạy `day24 run --note "dev"`,
+   `day24 validate`.
 2. Thêm payment agent (3 loại thanh toán), chạy lại.
 3. Thêm refund, shipment, policy; thêm `data_conflicts`.
 4. Thêm verifier. Mở vài file trong `outputs/` và `traces/` so với lời khách.
 5. Chỉ khi đã ổn mới làm thí nghiệm độ bền (README Bước 3).
 
-Cả 100 case chạy trong khoảng 20 giây với server local, nên cứ chạy lại toàn bộ sau mỗi thay đổi.
-Mỗi lần chạy được ghi vào `results/runs.csv`; ghi `--note` để sau này biết lần đó thử gì.
+Cả 100 case chạy trong khoảng 5–20 giây với server local không lỗi, nên cứ chạy lại toàn bộ sau
+mỗi thay đổi. Với `--fault-rate 0.2`, một lần chạy mất khoảng 1,5 phút vì retry có backoff: đó là
+bình thường, không phải bị treo.
+Mỗi lần chạy được ghi vào `results/runs.csv`; ghi `--note` để sau này biết lần đó thử gì. Khi
+đang viết code, dùng `--note "dev"`; chỉ dùng `--note "fault=..."` cho thí nghiệm độ bền, sau khi
+đã commit dự đoán.
 
 ## 8. Lỗi hay gặp khi viết `solve_case`
 

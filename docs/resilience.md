@@ -2,7 +2,7 @@
 
 Tài liệu này mô tả các cơ chế có sẵn trong `src/student_agent/` và cách kiểm thử chúng
 **trước khi triển khai** (giả lập offline, không cần key hay input) và **sau khi triển khai**
-(chạy với MCP Evidence Gateway: `day26 mock-server`).
+(chạy với MCP Evidence Gateway: `day24 mock-server`).
 
 ## 1. Các cơ chế
 
@@ -57,7 +57,7 @@ trên MCP evidence và luật xác định. Không ghi prompt hay output của L
 Không cần `.env`, input hay mạng:
 
 ```bash
-day26 simulate      # bảng so sánh naive vs resilient
+day24 simulate      # bảng so sánh naive vs resilient
 pytest -q           # gồm cả ma trận before/after và mock server
 ```
 
@@ -80,19 +80,16 @@ và `FakeLLMProvider`. Mỗi kịch bản (scenario) chạy 2 lần: **naive** l
 | `llm_all_down` | **CRASH** | FALLBACK về luật |
 
 Tool trong bộ giả lập (`get_order`, `get_payments`, ...) chỉ dùng để test. Tên tool của server phải
-lấy bằng `day26 mcp-tools`. Evidence giả lập có tiền tố `ev_SIM_`, và `day26 package` sẽ từ chối
+lấy bằng `day24 mcp-tools`. Evidence giả lập có tiền tố `ev_SIM_`, và `day24 package` sẽ từ chối
 nếu ref này lọt vào output hoặc trace.
-
-Muốn thêm kịch bản: thêm một `Scenario(...)` vào `SCENARIOS` và một dòng vào `EXPECTED` trong
-`tests/test_simulation.py`.
 
 ## 3. Sau khi triển khai: chạy với Evidence Gateway
 
-1. Chạy `day26 mock-server --fault-rate 0.05` ở một terminal, rồi `day26 mcp-tools` để lấy tên tool.
+1. Chạy `day24 mock-server --fault-rate 0.05` ở một terminal, rồi `day24 mcp-tools` để lấy tên tool.
 2. Chạy thử 1 lần, rồi đọc thông báo lỗi trong stderr (dòng `FALLBACK <case>: ...`). Cập
-   nhật `TRANSIENT_MARKERS` / `NOT_FOUND_MARKERS` trong `resilience.py` cho khớp, rồi thêm
-   chuỗi lỗi đó vào `test_programming_errors_are_not_swallowed`.
-3. `day26 run`: cuối lần chạy, CLI in ra:
+   nhật `TRANSIENT_MARKERS` / `NOT_FOUND_MARKERS` trong `resilience.py` cho khớp, và ghi chuỗi
+   lỗi đó vào mục 5 (Failure policy) của `ARCHITECTURE.md`. Không sửa `tests/`.
+3. `day24 run`: cuối lần chạy, CLI in ra:
    ```text
    MCP stats: {"requests": ..., "server_calls": ..., "cache_hits": ..., "inflight_joins": ..., "retries": ..., "failures": {...}}
    Fallback cases: N [...]
@@ -102,11 +99,11 @@ Muốn thêm kịch bản: thêm một `Scenario(...)` vào `SCENARIOS` và mộ
    - `retries` cao nghĩa là server không ổn định: tăng `base_delay` hoặc giảm số case chạy song song.
    - `Fallback cases` > 0: xem lại từng case. Fallback giữ cho lần chạy không chết, nhưng case
      thiếu evidence bắt buộc vẫn có thể bị 0 điểm.
-4. `day26 validate`, rồi `day26 package`.
+4. `day24 validate`, rồi `day24 package`.
 
 ## 4. Giới hạn đã biết
 
-- Cache nằm trong bộ nhớ: chạy lại `day26 run` sẽ gọi lại server (CLI xoá output và trace cũ).
+- Cache nằm trong bộ nhớ: chạy lại `day24 run` sẽ gọi lại server (CLI xoá output và trace cũ).
 - Phân loại lỗi dựa trên chuỗi thông báo, chưa dựa trên mã lỗi có cấu trúc.
 - Fallback do CLI tạo không có các event `task_assigned` / `handoff`, nên điểm workflow của case
   đó sẽ thấp. Tốt hơn là để agent dùng `try_call` và tự hạ cấp kết luận.

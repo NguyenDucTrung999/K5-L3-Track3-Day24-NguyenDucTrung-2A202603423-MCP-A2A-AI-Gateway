@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "day26-l3a-student-agent"
+name = "day24-l3a-student-agent"
 version = "0.1.0"
-description = "Starter kit for the Day 26 multi-agent MCP + AI gateway exercise"
+description = "Starter kit for the Day 24 multi-agent MCP + AI gateway exercise"
 requires-python = ">=3.11"
 dependencies = [
     "httpx2>=2,<3",
@@ -20,7 +20,7 @@ llm = ["anthropic>=2.18,<3"]
 advanced = ["ag-ui-protocol>=1,<2", "uvicorn>=0.30"]
 
 [project.scripts]
-day26 = "student_agent.cli:main"
+day24 = "student_agent.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

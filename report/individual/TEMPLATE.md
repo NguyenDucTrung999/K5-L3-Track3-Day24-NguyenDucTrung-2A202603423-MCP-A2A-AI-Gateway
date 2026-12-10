@@ -1,7 +1,6 @@
-# Báo cáo Day 26 · Track 3 · <điền họ tên> · <điền MSSV>
+# Báo cáo Day 24 · Track 3 · <điền họ tên> · <điền MSSV>
 
 Fork: <điền URL fork>
-Commit cuối: <điền mã commit>
 
 ## 0. Dự đoán (viết và commit TRƯỚC khi chạy thí nghiệm)
 
@@ -34,9 +33,9 @@ Giải thích bằng số (nêu metric và điều kiện cho mọi so sánh):
 - Vì sao `server_calls` lớn hơn `requests` khi có lỗi, và lớn hơn bao nhiêu? <điền>
 - Case nào bị fallback ở `fault=0.2`, và điều đó ảnh hưởng gì tới kết luận của case? <điền>
 
-## 2. Naive so với resilient (`day26 simulate`)
+## 2. Naive so với resilient (`day24 simulate`)
 
-<điền bảng kết quả `day26 simulate`>
+<điền bảng kết quả `day24 simulate`>
 
 Một kịch bản naive crash hoặc gọi trùng, và cơ chế nào trong `resilience.py` sửa nó: <điền>
 

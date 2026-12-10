@@ -1,6 +1,6 @@
 """Mock MCP Evidence Gateway: same evidence envelope, Bearer auth, per-case scope and audit.
 
-Run: ``day26 mock-server`` (reads ``mock-data/world.json``, listens on 127.0.0.1:8001/mcp).
+Run: ``day24 mock-server`` (reads ``mock-data/world.json``, listens on 127.0.0.1:8001/mcp).
 """
 
 from __future__ import annotations
@@ -85,7 +85,7 @@ class EvidenceService:
             self._audit(record)
             raise ToolError(message) from exc  # anticipated: the client sees the message
         evidence: dict[str, Any] = {
-            "schema_version": "day26-mcp-evidence-v1",
+            "schema_version": "day24-mcp-evidence-v1",
             "evidence_ref": MOCK_REF_PREFIX + secrets.token_urlsafe(24),
             "result_hash": _hash(data),
             "domain": domain,
@@ -135,7 +135,7 @@ class EvidenceService:
 
 def build_server(service: EvidenceService) -> MCPServer:
     server = MCPServer(
-        "day26-mock-evidence-gateway",
+        "day24-mock-evidence-gateway",
         instructions="Mock evidence gateway. Every tool needs the case_id of the case under "
         "investigation; entities outside that case are refused.",
     )

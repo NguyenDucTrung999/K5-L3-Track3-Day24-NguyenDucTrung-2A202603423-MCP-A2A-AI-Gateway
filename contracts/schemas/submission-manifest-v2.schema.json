@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://day26.vinaction.local/contracts/submission-manifest-v2.schema.json",
-  "title": "Day26 submission manifest V2",
+  "$id": "https://day24.vinaction.local/contracts/submission-manifest-v2.schema.json",
+  "title": "Day24 submission manifest V2",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -14,17 +14,17 @@
     "generated_at"
   ],
   "properties": {
-    "schema_version": {"const": "day26-submission-manifest-v2"},
-    "competition_id": {"const": "day26-multiagent-mcp-a2a"},
+    "schema_version": {"const": "day24-submission-manifest-v2"},
+    "competition_id": {"const": "day24-multiagent-mcp-a2a"},
     "variant_id": {"enum": ["l3a", "l3b"]},
     "case_set_version": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"
     },
     "output_schema_version": {
-      "enum": ["day26-l3a-output-v2", "day26-l3b-output-v2"]
+      "enum": ["day24-l3a-output-v2", "day24-l3b-output-v2"]
     },
-    "trace_schema_version": {"const": "day26-trace-event-v1"},
+    "trace_schema_version": {"const": "day24-trace-event-v1"},
     "generated_at": {"type": "string", "format": "date-time"},
     "client": {
       "type": "object",
@@ -38,11 +38,11 @@
   "allOf": [
     {
       "if": {"properties": {"variant_id": {"const": "l3a"}}},
-      "then": {"properties": {"output_schema_version": {"const": "day26-l3a-output-v2"}}}
+      "then": {"properties": {"output_schema_version": {"const": "day24-l3a-output-v2"}}}
     },
     {
       "if": {"properties": {"variant_id": {"const": "l3b"}}},
-      "then": {"properties": {"output_schema_version": {"const": "day26-l3b-output-v2"}}}
+      "then": {"properties": {"output_schema_version": {"const": "day24-l3b-output-v2"}}}
     }
   ]
 }

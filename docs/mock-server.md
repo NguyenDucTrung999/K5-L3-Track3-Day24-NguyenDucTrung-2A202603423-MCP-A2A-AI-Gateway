@@ -1,10 +1,10 @@
 # MCP Evidence Gateway (chạy local)
 
-`day26 mock-server` là MCP server cung cấp evidence cho bài tập. Server chạy ngay trên máy bạn và
+`day24 mock-server` là MCP server cung cấp evidence cho bài tập. Server chạy ngay trên máy bạn và
 tuân thủ đầy đủ evidence contract:
 
 - xác thực bằng Bearer key (`MCP_API_KEY`);
-- evidence envelope `day26-mcp-evidence-v1`;
+- evidence envelope `day24-mcp-evidence-v1`;
 - mỗi lời gọi bị giới hạn trong phạm vi một case;
 - mọi lời gọi được ghi vào audit log.
 
@@ -23,7 +23,7 @@ Script làm 3 bước:
 1. tải `day26-cases-v2.zip` từ Releases (`data-v2`), kiểm SHA-256, giải nén `case-set.json`,
    `inputs/` và `mock-data/supplement.json` (**không có đáp án**);
 2. tải Olist từ Kaggle vào `data/olist/` (hỏi Kaggle API token, xem README Bước 0);
-3. chạy `day26 build-world`: dựng bản ghi của các đơn trong bộ case từ CSV Olist, áp phần bổ sung,
+3. chạy `day24 build-world`: dựng bản ghi của các đơn trong bộ case từ CSV Olist, áp phần bổ sung,
    kiểm mã băm rồi ghi `mock-data/world.json`.
 
 `supplement.json` gồm danh sách `order_ids` Olist được dùng và các thao tác `add`/`replace`/`remove`
@@ -38,16 +38,16 @@ MCP_ENDPOINT=http://127.0.0.1:8001/mcp
 ```
 
 ```bash
-day26 mock-server                       # terminal 1: 127.0.0.1:8001/mcp
-day26 mcp-tools                         # terminal 2
-day26 run && day26 validate
+day24 mock-server                       # terminal 1: 127.0.0.1:8001/mcp
+day24 mcp-tools                         # terminal 2
+day24 run && day24 validate
 ```
 
 Các tuỳ chọn để kiểm tra retry và fallback:
 
 ```bash
-day26 mock-server --fault-rate 0.05     # 5% lời gọi trả lỗi "503 service unavailable"
-day26 mock-server --latency-ms 300      # thêm độ trễ cho mỗi lời gọi
+day24 mock-server --fault-rate 0.05     # 5% lời gọi trả lỗi "503 service unavailable"
+day24 mock-server --latency-ms 300      # thêm độ trễ cho mỗi lời gọi
 ```
 
 ## 3. Các tool
@@ -64,7 +64,7 @@ day26 mock-server --latency-ms 300      # thêm độ trễ cho mỗi lời gọ
 | `get_product` | `product_id` | product |
 | `get_policy` | `topic`: `refund`, `late_delivery`, `refund_sla`, `payments`, `data_sources` | policy |
 
-Luôn lấy danh sách tool bằng `day26 mcp-tools` thay vì hard-code.
+Luôn lấy danh sách tool bằng `day24 mcp-tools` thay vì hard-code.
 
 ## 4. Hành vi cần biết
 
@@ -80,12 +80,12 @@ Luôn lấy danh sách tool bằng `day26 mcp-tools` thay vì hard-code.
 Mỗi lời gọi là một dòng trong `mock-data/audit.jsonl`, gồm `team`, `case_id`, `tool`, `args`,
 `domain`, `evidence_ref` và `outcome`.
 
-`day26 package` lấy bản ghi audit của mọi `evidence_ref` bạn trích dẫn và đưa vào `audit.jsonl`
+`day24 package` lấy bản ghi audit của mọi `evidence_ref` bạn trích dẫn và đưa vào `audit.jsonl`
 trong ZIP. Người chấm dùng file này để kiểm tra provenance: ref có do server cấp không, có đúng case
 không, có đúng người không. Vì vậy:
 
 - không xoá hoặc sửa `mock-data/audit.jsonl`;
-- nếu đã xoá audit hoặc đổi `MCP_API_KEY`, hãy chạy lại `day26 run` để output trích dẫn ref mới.
+- nếu đã xoá audit hoặc đổi `MCP_API_KEY`, hãy chạy lại `day24 run` để output trích dẫn ref mới.
 
 Cache idempotency nằm trong bộ nhớ của server. Mỗi lần khởi động lại, server sinh một `run_id` mới,
 nhưng các ref cũ vẫn còn trong audit.

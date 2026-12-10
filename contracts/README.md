@@ -1,6 +1,6 @@
-# Day26 public contracts
+# Day24 public contracts
 
-Đây là nguồn chuẩn duy nhất cho các contract công khai của Day26 V2. Nội dung
+Đây là nguồn chuẩn duy nhất cho các contract công khai của Day24 V2. Nội dung
 trong thư mục này được phát hành kèm repo học viên và được dùng bởi API, MCP
 gateway và submission validator.
 

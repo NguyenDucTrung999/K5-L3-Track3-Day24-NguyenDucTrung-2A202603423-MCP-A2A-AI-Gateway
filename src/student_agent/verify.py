@@ -1,4 +1,4 @@
-"""`day26 verify --mssv ...`: the pre-submission checklist, one PASS/FAIL line per item."""
+"""`day24 verify --mssv ...`: the pre-submission checklist, one PASS/FAIL line per item."""
 
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ def verify_submission(root: Path, mssv: str) -> list[Check]:
         lines = audit_for(root, outputs, trace)  # type: ignore[arg-type]
         teams = {json.loads(line).get("team") for line in lines}
         if teams - {_team(key)}:
-            raise ValueError("cited refs were issued to another MCP_API_KEY: run `day26 run` again")
+            raise ValueError("cited refs were issued to another MCP_API_KEY: run `day24 run` again")
         return f"{len(lines)} cited refs found in {AUDIT_PATH}, all issued to your key"
 
     check("4. evidence provenance", evidence_check)
@@ -126,15 +126,24 @@ def verify_submission(root: Path, mssv: str) -> list[Check]:
                 f"(have {len(noted)}): see RUBRIC.md, experiment"
             )
         if runs[-1]["workflow_sha"] != workflow_sha(root):
-            raise ValueError("workflow.py changed after the last `day26 run`: run it again")
-        return f"{len(runs)} runs, {len(noted)} conditions, last run matches workflow.py"
+            raise ValueError("workflow.py changed after the last `day24 run`: run it again")
+        detail = f"{len(runs)} runs, {len(noted)} conditions, last run matches workflow.py"
+        fallbacks = int(runs[-1].get("fallback_cases") or 0)
+        if fallbacks:
+            # Not a failure (faults are random), but the last run is the one that is graded.
+            detail += (
+                f"; WARNING: the last run had {fallbacks} fallback case(s) and is the one "
+                "graded: restart `day24 mock-server` without --fault-rate, then "
+                '`day24 run --note "final"` and `day24 package`'
+            )
+        return detail
 
     check("6. experiment runs", runs_check)
 
     def zip_check() -> str:
         path = root / SUBMISSION_ZIP
         if not path.is_file():
-            raise ValueError(f"{SUBMISSION_ZIP} missing: run `day26 package`")
+            raise ValueError(f"{SUBMISSION_ZIP} missing: run `day24 package`")
         outputs = need("outputs", 3)
         with zipfile.ZipFile(path) as archive:
             names = set(archive.namelist())

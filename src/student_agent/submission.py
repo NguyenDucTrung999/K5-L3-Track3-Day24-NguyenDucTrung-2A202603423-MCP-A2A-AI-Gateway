@@ -30,14 +30,14 @@ def _json_object(path: Path) -> dict[str, Any]:
 
 def build_manifest(case_set: CaseSet) -> dict[str, Any]:
     return {
-        "schema_version": "day26-submission-manifest-v2",
-        "competition_id": "day26-multiagent-mcp-a2a",
+        "schema_version": "day24-submission-manifest-v2",
+        "competition_id": "day24-multiagent-mcp-a2a",
         "variant_id": VARIANT_ID,
         "case_set_version": case_set.version,
         "output_schema_version": OUTPUT_SCHEMA_VERSION,
-        "trace_schema_version": "day26-trace-event-v1",
+        "trace_schema_version": "day24-trace-event-v1",
         "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
-        "client": {"name": "day26-student-starter", "version": "0.1.0"},
+        "client": {"name": "day24-student-starter", "version": "0.1.0"},
     }
 
 
@@ -56,7 +56,7 @@ def validate_artifacts(
 
         raise ValueError(
             f"outputs do not match case-set: missing {brief(missing)}, extra {brief(extra)}"
-            + ("; run `day26 run` first" if not actual else "")
+            + ("; run `day24 run` first" if not actual else "")
         )
 
     outputs: dict[str, dict[str, Any]] = {}
@@ -96,12 +96,12 @@ def validate_artifacts(
 
 
 def reject_practice_refs(outputs: dict[str, dict[str, Any]], trace_lines: list[str]) -> None:
-    """Refs from the offline simulator (`day26 simulate`) never came from a server."""
+    """Refs from the offline simulator (`day24 simulate`) never came from a server."""
     serialized = [json.dumps(value, ensure_ascii=False) for value in outputs.values()]
     if SIMULATED_REF_PATTERN.search("\n".join([*serialized, *trace_lines])):
         raise ValueError(
             "simulated evidence refs (ev_SIM_) in output or trace: "
-            "re-run `day26 run` against the evidence server before packaging"
+            "re-run `day24 run` against the evidence server before packaging"
         )
 
 
@@ -132,7 +132,9 @@ def audit_for(root: Path, outputs: dict[str, dict[str, Any]], trace_lines: list[
         cited.update(_evidence_refs(value))
     path = root / AUDIT_PATH
     if not path.is_file():
-        raise ValueError(f"{AUDIT_PATH} not found: run `day26 mock-server` and `day26 run` first")
+        raise ValueError(
+            f"{AUDIT_PATH.as_posix()} not found: run `day24 mock-server` and `day24 run` first"
+        )
     records: dict[str, str] = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip():
@@ -142,7 +144,7 @@ def audit_for(root: Path, outputs: dict[str, dict[str, Any]], trace_lines: list[
     unknown = sorted(cited - set(records))
     if unknown:
         raise ValueError(
-            f"{len(unknown)} cited evidence refs are not in {AUDIT_PATH} "
+            f"{len(unknown)} cited evidence refs are not in {AUDIT_PATH.as_posix()} "
             f"(invented, or from another server run): {unknown[:3]}"
         )
     return list(records.values())

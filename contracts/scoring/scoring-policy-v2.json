@@ -1,5 +1,5 @@
 {
-  "policy_version": "day26-scoring-v2",
+  "policy_version": "day24-scoring-v2",
   "score_range": [0, 100],
   "case_aggregation": "arithmetic_mean",
   "variant_weights": {

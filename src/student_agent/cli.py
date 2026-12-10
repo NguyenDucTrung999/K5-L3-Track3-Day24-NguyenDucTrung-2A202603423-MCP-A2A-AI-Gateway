@@ -63,9 +63,6 @@ async def _run(root: Path, solver_spec: str | None = None, note: str = "") -> No
     trace_path = root / "traces" / "trace.jsonl"
     output_root.mkdir(parents=True, exist_ok=True)
     trace_path.parent.mkdir(parents=True, exist_ok=True)
-    for stale in output_root.glob("*.json"):
-        stale.unlink()
-    trace_path.unlink(missing_ok=True)
     trace = TraceWriter(trace_path, contracts)
 
     fallbacks: list[str] = []
@@ -74,6 +71,11 @@ async def _run(root: Path, solver_spec: str | None = None, note: str = "") -> No
         discovered_tools = await gateway.list_tools()
         if not discovered_tools:
             raise RuntimeError("MCP Gateway returned no tools")
+        # Clear the previous run only once the server answered, so a server that is down
+        # or a wrong key does not wipe the last good outputs.
+        for stale in output_root.glob("*.json"):
+            stale.unlink()
+        trace_path.unlink(missing_ok=True)
         for case_id in case_set.case_ids:
             case = case_set.cases[case_id]
             trace.emit(case_id=case_id, event_type="case_received", actor="coordinator")
@@ -140,7 +142,7 @@ def _mock_server(root: Path, args: argparse.Namespace) -> None:
 
 
 def parser() -> argparse.ArgumentParser:
-    result = argparse.ArgumentParser(description="Day26 L3A student workflow")
+    result = argparse.ArgumentParser(description="Day24 L3A student workflow")
     result.add_argument("--root", default=".", help="repository root (default: current directory)")
     commands = result.add_subparsers(dest="command", required=True)
     commands.add_parser("validate-inputs", help="validate case-set.json and all 100 inputs")

@@ -30,7 +30,7 @@ class TraceWriter:
         attributes: dict[str, str | int | float | bool | None] | None = None,
     ) -> dict[str, Any]:
         event: dict[str, Any] = {
-            "schema_version": "day26-trace-event-v1",
+            "schema_version": "day24-trace-event-v1",
             "event_id": f"evt_{secrets.token_urlsafe(18)}",
             "case_id": case_id,
             "event_type": event_type,

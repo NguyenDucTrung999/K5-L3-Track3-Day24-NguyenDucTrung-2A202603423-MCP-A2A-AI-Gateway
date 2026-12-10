@@ -2,8 +2,8 @@
 
 It compares the *naive* path (raw gateway, as the starter kit ships) with the *resilient* path
 (ResilientGateway + fallback + LLMGateway) on scripted failure scenarios. Tool names and data
-here are invented for the simulation and are NOT the real MCP tools: run ``day26 mcp-tools``.
-Simulated evidence refs start with ``ev_SIM_`` and are rejected by ``day26 package``.
+here are invented for the simulation and are NOT the real MCP tools: run ``day24 mcp-tools``.
+Simulated evidence refs start with ``ev_SIM_`` and are rejected by ``day24 package``.
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ class SimulatedEvidenceGateway:
         domain, data = SIM_DATA[tool_name]
         digest = hashlib.sha256(repr(data).encode()).hexdigest()
         return {
-            "schema_version": "day26-mcp-evidence-v1",
+            "schema_version": "day24-mcp-evidence-v1",
             "evidence_ref": ref,
             "result_hash": f"sha256:{digest}",
             "domain": domain,

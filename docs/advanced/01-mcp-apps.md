@@ -1,6 +1,6 @@
 # Bài tập nâng cao 1: MCP Apps, màn hình duyệt case có người kiểm tra
 
-> Không bắt buộc. Làm sau khi `day26 run` đã chạy ổn với Evidence Gateway
+> Không bắt buộc. Làm sau khi `day24 run` đã chạy ổn với Evidence Gateway
 > ([docs/mock-server.md](../mock-server.md)).
 
 ## Bối cảnh

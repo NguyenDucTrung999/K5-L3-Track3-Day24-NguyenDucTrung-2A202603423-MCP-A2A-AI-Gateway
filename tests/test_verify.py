@@ -54,11 +54,12 @@ def test_verify_checks_the_report(tmp_path: Path, monkeypatch) -> None:
     report = tmp_path / "report" / "individual"
     report.mkdir(parents=True)
     (report / "2A20260001_NguyenVanAn.md").write_text(
-        (REPO / "report" / "individual" / "TEMPLATE.md").read_text())
+        (REPO / "report" / "individual" / "TEMPLATE.md").read_text(encoding="utf-8"),
+        encoding="utf-8")
     detail = _by_name(verify_submission(tmp_path, "2A20260001"))["report"].detail
     assert "<điền" in detail
     filled = "Bài là mô phỏng. Ghi nhận hỗ trợ: không. " + " ".join(str(i) for i in range(9))
-    (report / "2A20260001_NguyenVanAn.md").write_text(filled)
+    (report / "2A20260001_NguyenVanAn.md").write_text(filled, encoding="utf-8")
     assert _by_name(verify_submission(tmp_path, "2A20260001"))["report"].ok
 
 

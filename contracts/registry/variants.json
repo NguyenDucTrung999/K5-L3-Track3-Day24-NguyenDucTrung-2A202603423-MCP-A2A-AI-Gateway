@@ -1,6 +1,6 @@
 {
-  "contract_registry_version": "day26-contract-registry-v2",
-  "competition_id": "day26-multiagent-mcp-a2a",
+  "contract_registry_version": "day24-contract-registry-v2",
+  "competition_id": "day24-multiagent-mcp-a2a",
   "variants": {
     "l3a": {
       "title": "K4 L3A Multi-Agent MCP A2A",

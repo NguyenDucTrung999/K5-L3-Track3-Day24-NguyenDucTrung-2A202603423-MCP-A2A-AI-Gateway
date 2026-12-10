@@ -1,4 +1,4 @@
-# Architecture Record · Day 26 · Track 3
+# Architecture Record · Day 24 · Track 3
 
 ## 1. System overview
 
@@ -64,10 +64,12 @@ Mọi dữ liệu nghiệp vụ đều được lấy qua MCP (`ResilientGateway
 | Source conflict | Không | Khi `order.order_delivered_customer_date` khác `shipment.delivered_at` (theo ngày lịch), `policy-agent` gọi `get_policy(topic="data_sources")`, chọn `shipment` làm nguồn chuẩn và ghi bản ghi vào `data_conflicts` (`resolution_code="PREFER_CARRIER_TRACKING"`) | `policy_decided` (`RESOLVE_DELIVERY_DATE_CONFLICT`) |
 | Invalid specialist result | Không | `_verify_output` phát hiện và sửa/hạ cấp (cắt ref không thuộc case, cân bằng tổng refund, ép `no_action` về 0 BRL, giới hạn confidence) | `verification_completed` (`ADJUSTED_*`) |
 
+Kiểm thử offline: `day24 simulate` và `pytest` (xem `docs/resilience.md`).
+
 ## 6. Verification invariants
 
 Trước khi finalize, `_verify_output()` kiểm tra 7 bất biến:
-1. **Schema**: Output tuân thủ `contracts/schemas/l3a-output-v2.schema.json` (được `cli.py` và `day26 validate` kiểm lại).
+1. **Schema**: Output tuân thủ `contracts/schemas/l3a-output-v2.schema.json` (được `cli.py` và `day24 validate` kiểm lại).
 2. **Evidence ownership**: Mọi `evidence_ref` trong `output["evidence_refs"]` phải nằm trong `tracker.owned_refs` của đúng case đó; ref ngoài phạm vi bị loại bỏ.
 3. **Money totals**: `recommended_refund_brl` bằng tổng `refund_lines[].amount_brl` (làm tròn 2 chữ số thập phân).
 4. **Status / refund / action consistency**: `case_status == "no_action"` buộc `recommended_refund_brl == 0.0` và `refund_lines == []`; `case_status == "action_required"` phải có ít nhất 1 `resolution_actions`.
@@ -79,8 +81,8 @@ Trước khi finalize, `_verify_output()` kiểm tra 7 bất biến:
 
 - **Workflow mode**: Rule-based deterministic (`LLM_PROVIDER=` để trống trong `.env`), không phụ thuộc ngẫu nhiên trong `solve_case`.
 - **Dependencies**: Khai báo và pin phiên bản trong `pyproject.toml` (`httpx2>=2,<3`, `jsonschema[format]>=4.25,<5`, `mcp>=2,<3`, `python-dotenv>=1.1,<2`), chạy trong `.venv` Python 3.14.
-- **Gateway & Concurrency**: Chạy tuần tự từng case qua `day26 run` (concurrency = 1), `RetryPolicy(max_attempts=3, base_delay=0.5, max_delay=8.0, jitter=0.25, call_timeout=60.0)`.
+- **Gateway & Concurrency**: Chạy tuần tự từng case qua `day24 run` (concurrency = 1), `RetryPolicy(max_attempts=3, base_delay=0.5, max_delay=8.0, jitter=0.25, call_timeout=60.0)`.
 - **Lệnh tái lập**:
-  1. `day26 mock-server` (hoặc `--fault-rate 0.05` / `0.2` cho thí nghiệm)
-  2. `day26 run --note "final"`
-  3. `day26 validate && day26 package && day26 verify --mssv 2A202603423`
+  1. `day24 mock-server` (hoặc `--fault-rate 0.05` / `0.2` cho thí nghiệm)
+  2. `day24 run --note "final"`
+  3. `day24 validate && day24 package && day24 verify --mssv 2A202603423`

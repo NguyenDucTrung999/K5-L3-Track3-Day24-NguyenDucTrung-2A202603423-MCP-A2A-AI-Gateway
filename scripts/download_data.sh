@@ -1,11 +1,11 @@
 #!/usr/bin/env sh
-# Tải dữ liệu bài Day 26 và dựng mock-data/world.json.
+# Tải dữ liệu bài Day 24 và dựng mock-data/world.json.
 #   sh scripts/download_data.sh
 #
 # 1. Bộ case + phần bổ sung của khoá học (GitHub Releases): case-set.json, inputs/,
 #    mock-data/supplement.json. Không có đáp án.
 # 2. Bộ Olist gốc từ Kaggle (olistbr/brazilian-ecommerce) vào data/olist/.
-# 3. Ghép hai phần thành mock-data/world.json (day26 build-world) và kiểm tra.
+# 3. Ghép hai phần thành mock-data/world.json (day24 build-world) và kiểm tra.
 #
 # Cần: .venv đã kích hoạt và đã `pip install -e ".[dev]"`; curl hoặc wget; unzip.
 # Token Kaggle: https://www.kaggle.com/settings/api -> "Generate New Token" (xem README, Bước 0).
@@ -14,7 +14,7 @@ set -eu
 DATA_VERSION="v2"
 ASSET="day26-cases-${DATA_VERSION}.zip"
 SHA256="4cc6a3072af3b3861f39dc15b097fc62b4fe7d33c31b3f5a14f904fa545843cd"
-URL="https://github.com/VinUni-AI20k/K5-L3-Track3-Day26-MCP-A2A-AI-Gateway/releases/download/data-${DATA_VERSION}/${ASSET}"
+URL="https://github.com/VinUni-AI20k/K5-L3-Track3-Day24-MCP-A2A-AI-Gateway/releases/download/data-${DATA_VERSION}/${ASSET}"
 KAGGLE_DATASET="olistbr/brazilian-ecommerce"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,7 +24,7 @@ trap 'rm -rf "$TMP"; stty echo 2>/dev/null || true' EXIT INT TERM
 
 fail() { echo "LỖI: $*" >&2; exit 1; }
 
-command -v day26 >/dev/null 2>&1 || fail "chưa thấy lệnh day26. Kích hoạt .venv rồi chạy: python -m pip install -e \".[dev]\""
+command -v day24 >/dev/null 2>&1 || fail "chưa thấy lệnh day24. Kích hoạt .venv rồi chạy: python -m pip install -e \".[dev]\""
 command -v unzip >/dev/null 2>&1 || fail "cần cài unzip."
 if ! command -v kaggle >/dev/null 2>&1; then
   echo "Cài Kaggle CLI ..."
@@ -118,5 +118,5 @@ fi
 # --- 3. Ghép ------------------------------------------------------------------------------
 echo "[3/3] Ghép Olist + phần bổ sung -> mock-data/world.json ..."
 cd "$ROOT"
-day26 build-world --olist data/olist
-day26 validate-inputs
+day24 build-world --olist data/olist
+day24 validate-inputs

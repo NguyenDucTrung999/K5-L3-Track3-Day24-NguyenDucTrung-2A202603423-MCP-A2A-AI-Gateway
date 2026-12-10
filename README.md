@@ -4,13 +4,22 @@
   <img alt="Python" src="https://img.shields.io/badge/python-3.11%2B-2e548a?style=flat-square">
   <img alt="Buổi" src="https://img.shields.io/badge/bu%E1%BB%95i-3%20gi%E1%BB%9D-1a3355?style=flat-square">
   <img alt="Phần cứng" src="https://img.shields.io/badge/CPU-kh%C3%B4ng%20c%E1%BA%A7n%20GPU-2f8f5b?style=flat-square">
-  <img alt="Track" src="https://img.shields.io/badge/AI20K-Track%203%20%C2%B7%20Day%2026-667085?style=flat-square">
+  <img alt="Track" src="https://img.shields.io/badge/AI20K-Track%203%20%C2%B7%20Day%2024-667085?style=flat-square">
 </p>
 
 ---
 
-**Day 26 · K5 L3 · Track 3 · Bài nộp cá nhân.** Buổi học ca sáng ngày 12/12/2026. Hạn nộp
-**23:59 ngày 12/12/2026 (UTC+7)**, trừ khi Key Coach thông báo mốc khác. Nộp link fork trên **LMS**.
+**Day 24 · K5 L3 · Track 3 · Bài cá nhân · 3 giờ**
+
+> **Hình thức: bài cá nhân.** Mỗi học viên làm trên fork public của mình và **tự nộp link repo lên LMS**.
+> Buổi học **ngày 10/12/2026 (ca sáng và ca chiều)**. **Hạn chót 23:59 ngày 10/12/2026, giờ Việt Nam (GMT+7)**;
+> coach có thể gia hạn tối đa 48 giờ.
+> Hướng dẫn từng bước: [docs/GUIDE.md](docs/GUIDE.md) · Checkpoint: [CHECKPOINTS.md](CHECKPOINTS.md) ·
+> Cách nộp và đặt tên repo: [SUBMISSION.md](SUBMISSION.md) · Chấm: [RUBRIC.md](RUBRIC.md) ·
+> Quy định: [RULES.md](RULES.md).
+> Đọc thêm: [ARCHITECTURE.md](ARCHITECTURE.md) (bạn điền) · [docs/mock-server.md](docs/mock-server.md) ·
+> [docs/resilience.md](docs/resilience.md) · [docs/READING.md](docs/READING.md) ·
+> [report/individual/](report/individual/README.md).
 
 Bạn xây một hệ **multi-agent** điều tra 100 khiếu nại của khách hàng một sàn thương mại điện tử
 (trừ tiền trùng, giao trễ, hoàn tiền lỗi, khiếu nại không có cơ sở...). Mỗi agent lấy dữ liệu qua
@@ -33,7 +42,7 @@ schema; đóng gói. Bạn viết **một hàm** `solve_case()` và đo hệ th�
 
 ```mermaid
 flowchart TB
-    IN[/"inputs/*.json · lời khiếu nại"/] --> RUN["day26 run (CLI)"]
+    IN[/"inputs/*.json · lời khiếu nại"/] --> RUN["day24 run (CLI)"]
     RUN --> COORD
 
     subgraph SOLVE["solve_case() · bạn viết trong workflow.py"]
@@ -58,7 +67,7 @@ flowchart TB
     SPEC -- "gateway.call()" --> RG
     COORD -.-> LLM
 
-    subgraph SERVER["MCP Evidence Gateway · day26 mock-server (không sửa)"]
+    subgraph SERVER["MCP Evidence Gateway · day24 mock-server (không sửa)"]
         direction LR
         SRV["9 tool get_*"] --> WORLD[("world.json")]
         SRV --> AUDIT[("audit.jsonl")]
@@ -66,7 +75,7 @@ flowchart TB
     RG -- "MCP / HTTP + Bearer MCP_API_KEY" --> SRV
 
     VER --> OUT[/"outputs/ · traces/ · results/runs.csv"/]
-    OUT --> PKG["day26 package → submission.zip<br/>day26 verify --mssv"]
+    OUT --> PKG["day24 package → submission.zip<br/>day24 verify --mssv"]
     AUDIT -. "audit của ref đã trích" .-> PKG
     PKG --> LMS(["push fork · nộp link LMS"])
 
@@ -142,10 +151,23 @@ sequenceDiagram
 Bảng trên là gợi ý: bạn có thể gộp hay tách agent khác đi, miễn ghi lại trong `ARCHITECTURE.md`.
 Hướng dẫn chi tiết từng bước, 11 loại vấn đề và khung output: [docs/GUIDE.md](docs/GUIDE.md).
 
+## Chuẩn bị
+
+- Python 3.11 trở lên và `git`. Chạy trên CPU, không cần GPU.
+- Tài khoản Kaggle và API token để tải dữ liệu Olist (xem [Bước 0](#bước-0--cài-đặt-và-tải-dữ-liệu-15-phút)).
+- Một thư mục `.venv` riêng cho fork. Mọi lệnh chạy từ thư mục gốc fork.
+- Tên asset dữ liệu `day26-cases-v2.zip` và hai chuỗi phiên bản dữ liệu `day26-world-supplement-v1`,
+  `day26-mock-world-v1` vẫn mang chữ `day26`: đó là định danh của gói dữ liệu đã phát hành, không đổi.
+
+## Thời lượng
+
+3 giờ trong buổi học ngày 10/12/2026, chia thành 6 mốc ([CHECKPOINTS.md](CHECKPOINTS.md)). Hạn nộp
+23:59 ngày 10/12/2026 (UTC+7). Bài nâng cao (bonus) làm sau buổi, trong cùng hạn nộp.
+
 ## Bắt đầu
 
-1. Fork repo này ở chế độ **Public**, đặt tên `K5-L3-Track3-DAY26-HoVaTen-MSSV` (họ tên không dấu,
-   viết liền; ví dụ `K5-L3-Track3-DAY26-NguyenVanAn-2A20260001`).
+1. Fork repo này ở chế độ **Public**, đặt tên `K5-<L3A|L3B>-Track3-Day24-HoVaTen-MSSV-MCP-A2A-AI-Gateway` (họ tên không dấu,
+   viết liền; ví dụ `K5-L3A-Track3-Day24-NguyenVanAn-2A20260001-MCP-A2A-AI-Gateway`).
 2. Clone fork (thay `TAI_KHOAN` và `TEN_FORK`):
 
    ```sh
@@ -177,7 +199,7 @@ Bản đầy đủ: [RULES.md](RULES.md).
 
 > [!IMPORTANT]
 > - **Chỉ lấy dữ liệu qua MCP.** Không đọc `mock-data/world.json` hay `audit.jsonl` trong code.
-> - **Mỗi `evidence_ref` phải do server cấp cho key của bạn.** `day26 package` và `day26 verify`
+> - **Mỗi `evidence_ref` phải do server cấp cho key của bạn.** `day24 package` và `day24 verify`
 >   từ chối ref bịa, ref của lần chạy khác hoặc của người khác.
 > - **Ghi dự đoán trước khi chạy thí nghiệm** (commit dự đoán trước), rồi đối chiếu với số đo.
 > - **Mọi so sánh phải nêu metric và điều kiện**, ví dụ "fault-rate 0,2: 3 case fallback, 41
@@ -191,7 +213,7 @@ Bản đầy đủ: [RULES.md](RULES.md).
 |---|---|---|
 | Dữ liệu | Đơn hàng, thanh toán, giao hàng thật của Olist (Kaggle, 2016–2018), có bổ sung các tình huống Olist không có: refund, trừ tiền trùng, thu thừa, xung đột nguồn | Dữ liệu vận hành hiện tại của một sàn; refund và lỗi thanh toán là dữ liệu sinh |
 | Khiếu nại | Lời khách sinh tự động từ mẫu câu, tiếng Anh | Tin nhắn thật, nhiều ngôn ngữ, mơ hồ |
-| Evidence Gateway | MCP server chạy trên máy bạn (`day26 mock-server`), lỗi tiêm theo `--fault-rate` | Hệ thống nhiều dịch vụ, lỗi mạng và lỗi dữ liệu thật |
+| Evidence Gateway | MCP server chạy trên máy bạn (`day24 mock-server`), lỗi tiêm theo `--fault-rate` | Hệ thống nhiều dịch vụ, lỗi mạng và lỗi dữ liệu thật |
 | Chấm điểm | Scorer so với đáp án của bộ case | Đánh giá của nhân viên chăm sóc khách hàng |
 
 ## Bước 0 · Cài đặt và tải dữ liệu (15 phút)
@@ -211,11 +233,17 @@ sh scripts/download_data.sh            # tải bộ case + Olist từ Kaggle, gh
 Windows PowerShell:
 
 ```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+py -3 -m venv .venv                    # cần Python 3.11+; không có lệnh `py` thì dùng `python`
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"      # thêm llm nếu dùng LLM: ".[dev,llm]"
 Copy-Item .env.example .env
 powershell -ExecutionPolicy Bypass -File scripts\download_data.ps1
 ```
+
+Mỗi terminal mới (kể cả terminal chạy `day24 mock-server`) phải chạy lại hai dòng
+`Set-ExecutionPolicy` và `Activate.ps1`. Nếu vẫn bị chặn, gọi thẳng `.\.venv\Scripts\day24.exe`
+và `.\.venv\Scripts\pytest.exe`.
 
 ### Dữ liệu: Olist từ Kaggle + phần bổ sung của khoá học
 
@@ -224,21 +252,21 @@ Dữ liệu gồm hai phần, script tải và ghép cả hai:
 | Phần | Lấy từ | Nội dung |
 |---|---|---|
 | Olist gốc | Kaggle [`olistbr/brazilian-ecommerce`](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (~43 MB, CC BY-NC-SA 4.0) | đơn hàng, item, thanh toán, khách, seller, sản phẩm thật của sàn Olist (Brazil, 2016–2018) |
-| Phần bổ sung | [Releases `data-v2`](https://github.com/VinUni-AI20k/K5-L3-Track3-Day26-MCP-A2A-AI-Gateway/releases/tag/data-v2) của repo này (`day26-cases-v2.zip`) | 100 case, lời khiếu nại, và các tình huống Olist không có: refund, trừ tiền trùng, thu thừa, xung đột nguồn, chính sách. Không có đáp án |
+| Phần bổ sung | [Releases `data-v2`](https://github.com/VinUni-AI20k/K5-L3-Track3-Day24-MCP-A2A-AI-Gateway/releases/tag/data-v2) của repo này (`day26-cases-v2.zip`) | 100 case, lời khiếu nại, và các tình huống Olist không có: refund, trừ tiền trùng, thu thừa, xung đột nguồn, chính sách. Không có đáp án |
 
 ```mermaid
 flowchart LR
     K["Kaggle<br/>olistbr/brazilian-ecommerce"] -->|"kaggle datasets download"| O[/"data/olist/*.csv"/]
     G["GitHub Releases<br/>day26-cases-v2.zip"] -->|"curl + SHA-256"| S[/"case-set.json, inputs/<br/>mock-data/supplement.json"/]
-    O & S -->|"day26 build-world"| W[("mock-data/world.json")]
-    W --> M["day26 mock-server"]
+    O & S -->|"day24 build-world"| W[("mock-data/world.json")]
+    W --> M["day24 mock-server"]
 ```
 
 **Lấy Kaggle API token** (làm một lần, 2 phút):
 
 1. Đăng nhập hoặc tạo tài khoản miễn phí tại <https://www.kaggle.com>.
 2. Mở <https://www.kaggle.com/settings/api> (ảnh đại diện → **Settings** → mục **API**).
-3. Bấm **Generate New Token**, đặt tên tuỳ ý (ví dụ `day26`), rồi **Copy** chuỗi token. Kaggle chỉ
+3. Bấm **Generate New Token**, đặt tên tuỳ ý (ví dụ `day24`), rồi **Copy** chuỗi token. Kaggle chỉ
    hiện token một lần; mất thì tạo token mới.
 4. Chạy `sh scripts/download_data.sh`. Khi script hỏi `Token:`, dán token rồi Enter (token không
    hiện khi dán). Script hỏi có lưu vào `~/.kaggle/access_token` không: chọn `y` để lần sau khỏi nhập.
@@ -254,7 +282,7 @@ Ghi chú:
   chặn `kaggle.json` và `access_token`.
 - Tải tay (không dùng CLI): trên trang dataset bấm **Download**, giải nén các file CSV vào
   `data/olist/`, rồi chạy lại script (script bỏ qua bước tải khi đã có đủ CSV).
-- `day26 build-world` kiểm mã băm của kết quả: nếu file CSV bị sửa hoặc là phiên bản khác, lệnh báo
+- `day24 build-world` kiểm mã băm của kết quả: nếu file CSV bị sửa hoặc là phiên bản khác, lệnh báo
   lỗi thay vì tạo dữ liệu sai.
 
 Sau khi chạy xong:
@@ -279,9 +307,9 @@ Kiểm tra:
 
 ```sh
 pytest -q
-day26 validate-inputs            # OK: l3a / olist-v2 / 100 cases
-day26 mock-server                # terminal riêng, để chạy suốt buổi
-day26 mcp-tools                  # liệt kê 9 tool
+day24 validate-inputs            # OK: l3a / olist-v2 / 100 cases
+day24 mock-server                # terminal riêng, để chạy suốt buổi
+day24 mcp-tools                  # liệt kê 9 tool
 ```
 
 ## Bước 1 · Dùng MCP Evidence Gateway
@@ -310,7 +338,7 @@ trace.emit(
 Quy tắc:
 
 - luôn truyền đúng `case_id`; không dùng evidence chéo case;
-- lấy tên tool bằng `day26 mcp-tools`, không đoán;
+- lấy tên tool bằng `day24 mcp-tools`, không đoán;
 - không sửa hay tự tạo `evidence_ref`; chỉ trích dẫn evidence thật sự hỗ trợ kết luận;
 - entity không tồn tại vẫn trả evidence với `data.found=false`: đó là **bằng chứng của sự vắng
   mặt**, dùng khi kết luận `insufficient_evidence`.
@@ -365,11 +393,14 @@ lượng class; điểm dựa trên kết quả, evidence và sự phối hợp 
 Chạy và kiểm tra:
 
 ```sh
-day26 run --note "fault=0"       # ghi số đo vào results/runs.csv
-day26 validate
+day24 run --note "dev"           # ghi số đo vào results/runs.csv
+day24 validate
 ```
 
-`day26 run` in ra:
+Khi đang viết code, luôn dùng `--note "dev"`. Chỉ dùng `--note "fault=..."` cho thí nghiệm ở Bước 3,
+sau khi đã commit dự đoán.
+
+`day24 run` in ra:
 
 ```text
 MCP stats: {"requests": ..., "server_calls": ..., "cache_hits": ..., "retries": ..., "failures": {...}}
@@ -382,15 +413,23 @@ Fallback cases: N [...]
 
 ## Bước 3 · Thí nghiệm độ bền
 
-Ghi dự đoán vào mục 0 của báo cáo và **commit trước khi chạy**. Với mỗi `F` ∈ {0; 0,05; 0,2}:
+Chép [mẫu báo cáo](report/individual/TEMPLATE.md) thành `report/individual/<MSSV>_<HoTen>.md`, ghi
+dự đoán vào mục 0 và **commit trước lần chạy `fault=...` đầu tiên**:
 
 ```sh
-day26 mock-server --fault-rate F         # khởi động lại server với F mới
-day26 run --note "fault=F"
+git add report/individual/<MSSV>_<HoTen>.md
+git commit -m "Du doan thi nghiem"
+```
+
+Sau đó, với mỗi `F` ∈ {0; 0,05; 0,2}:
+
+```sh
+day24 mock-server --fault-rate F         # khởi động lại server với F mới
+day24 run --note "fault=F"
 ```
 
 So sánh `retries`, `failures`, `fallback_cases` giữa 3 điều kiện trong `results/runs.csv`. Chạy thêm
-`day26 simulate` để so hệ naive với hệ resilient trên các kịch bản lỗi giả lập.
+`day24 simulate` để so hệ naive với hệ resilient trên các kịch bản lỗi giả lập.
 
 > [!IMPORTANT]
 > Bài nộp được chấm theo `outputs/` của **lần chạy cuối**. Sau thí nghiệm, khởi động lại server
@@ -398,21 +437,20 @@ So sánh `retries`, `failures`, `fallback_cases` giữa 3 điều kiện trong `
 > bị 0 điểm:
 >
 > ```sh
-> day26 mock-server                 # fault-rate 0
-> day26 run --note "final"
+> day24 mock-server                 # fault-rate 0
+> day24 run --note "final"
 > ```
 
 ## Bước 4 · Báo cáo, đóng gói, nộp
 
 1. Điền `ARCHITECTURE.md` (không còn chữ `TODO`).
-2. Chép [mẫu báo cáo](report/individual/TEMPLATE.md) thành `report/individual/<MSSV>_<HoTen>.md` và
-   điền số đo.
-3. Chạy lần cuối với server không lỗi (`day26 mock-server`, rồi `day26 run --note "final"`).
+2. Điền số đo vào báo cáo `report/individual/<MSSV>_<HoTen>.md` (đã tạo ở Bước 3).
+3. Chạy lần cuối với server không lỗi (`day24 mock-server`, rồi `day24 run --note "final"`).
 4. Đóng gói và tự kiểm tra:
 
    ```sh
-   day26 package                    # tạo submission/submission.zip, kèm audit của các ref đã trích dẫn
-   day26 verify --mssv <MSSV>       # mọi mục phải PASS
+   day24 package                    # tạo submission/submission.zip, kèm audit của các ref đã trích dẫn
+   day24 verify --mssv <MSSV>       # mọi mục phải PASS
    ```
 
 5. Push lên fork và nộp link trên LMS theo [SUBMISSION.md](SUBMISSION.md).
@@ -463,15 +501,15 @@ với con người. Bạn xây web app hai khung:
 | Lệnh | Việc |
 |---|---|
 | `sh scripts/download_data.sh` | Tải bộ case + Olist (Kaggle), ghép thành `world.json` |
-| `day26 build-world` | Ghép lại `mock-data/world.json` từ `data/olist/` + phần bổ sung |
-| `day26 validate-inputs` | Kiểm bộ case |
-| `day26 mock-server [--fault-rate F] [--port P]` | Chạy MCP Evidence Gateway |
-| `day26 mcp-tools` | Liệt kê tool |
-| `day26 run --note "..."` | Chạy `solve_case` cho 100 case, ghi `results/runs.csv` |
-| `day26 validate` | Kiểm output và trace theo schema |
-| `day26 simulate` | Giả lập lỗi MCP/LLM, so naive với resilient (không cần mạng) |
-| `day26 package` | Tạo `submission/submission.zip` |
-| `day26 verify --mssv <MSSV>` | Kiểm toàn bộ trước khi nộp |
+| `day24 build-world` | Ghép lại `mock-data/world.json` từ `data/olist/` + phần bổ sung |
+| `day24 validate-inputs` | Kiểm bộ case |
+| `day24 mock-server [--fault-rate F] [--port P]` | Chạy MCP Evidence Gateway |
+| `day24 mcp-tools` | Liệt kê tool |
+| `day24 run --note "..."` | Chạy `solve_case` cho 100 case, ghi `results/runs.csv` |
+| `day24 validate` | Kiểm output và trace theo schema |
+| `day24 simulate` | Giả lập lỗi MCP/LLM, so naive với resilient (không cần mạng) |
+| `day24 package` | Tạo `submission/submission.zip` |
+| `day24 verify --mssv <MSSV>` | Kiểm toàn bộ trước khi nộp |
 
 ## Bản đồ repo
 
@@ -484,7 +522,7 @@ src/evidence_mock/              MCP Evidence Gateway chạy local (không sửa)
 contracts/                      JSON Schema của output, trace, evidence (không sửa)
 scripts/                        download_data.sh / .ps1
 report/individual/              mẫu báo cáo; báo cáo của bạn
-results/runs.csv                số đo của mỗi lần `day26 run` (commit cùng bài)
+results/runs.csv                số đo của mỗi lần `day24 run` (commit cùng bài)
 submission/submission.zip       bài nộp (commit cùng bài)
 docs/                           GUIDE (hướng dẫn làm bài), gateway, độ bền, bài nâng cao, đọc thêm
 ```
@@ -498,13 +536,13 @@ docs/                           GUIDE (hướng dẫn làm bài), gateway, độ
 | `case-set.json` / `world.json not found` | chưa tải dữ liệu | `sh scripts/download_data.sh` |
 | `world.json does not match the course data` | file CSV Olist bị sửa hoặc khác phiên bản | xoá `data/olist/`, chạy lại script |
 | Script báo `Kaggle từ chối tải` | token sai, hết hạn, hoặc chưa xác minh tài khoản | tạo token mới ở kaggle.com/settings/api, hoặc tải tay vào `data/olist/` |
-| `address already in use` khi chạy `mock-server` | cổng 8001 đang bị chương trình khác dùng | `day26 mock-server --port 8011` và sửa `MCP_ENDPOINT` cho khớp |
-| `MCPError: Not Found` hoặc `Connection refused` | server chưa chạy, hoặc `MCP_ENDPOINT` trỏ sai cổng | bật `day26 mock-server`, kiểm `MCP_ENDPOINT` |
+| `address already in use` khi chạy `mock-server` | cổng 8001 đang bị chương trình khác dùng | `day24 mock-server --port 8011` và sửa `MCP_ENDPOINT` cho khớp |
+| `ConnectError: All connection attempts failed`, `MCPError: Not Found` hoặc `Connection refused` | server chưa chạy, hoặc `MCP_ENDPOINT` trỏ sai cổng | bật `day24 mock-server`, kiểm `MCP_ENDPOINT` |
 | `Server returned an error response` | sai key | key trong `.env` phải khớp lúc khởi động server; sửa `.env` thì khởi động lại server |
 | `NotImplementedError: Implement the L3A ...` | chưa viết `solve_case` | bình thường trên bản đề |
-| `cited evidence refs are not in mock-data/audit.jsonl` | xoá audit, đổi key, hoặc ref tự tạo | chạy lại `day26 run` rồi `day26 package` |
-| `verify` báo `workflow.py changed after the last run` | sửa code sau lần chạy cuối | `day26 run --note "..."` rồi `day26 package` lại |
-| PowerShell chặn `Activate.ps1` | chính sách chạy script | dùng thẳng `.\.venv\Scripts\day26.exe` |
+| `cited evidence refs are not in mock-data/audit.jsonl` | xoá audit, đổi key, hoặc ref tự tạo | chạy lại `day24 run` rồi `day24 package` |
+| `verify` báo `workflow.py changed after the last run` | sửa code sau lần chạy cuối | `day24 run --note "..."` rồi `day24 package` lại |
+| PowerShell chặn `Activate.ps1` | chính sách chạy script | dùng thẳng `.\.venv\Scripts\day24.exe` |
 
 </details>
 
@@ -519,4 +557,4 @@ VinUniversity · AI20K · Track 3.
 ## Góp ý bài lab (30 giây)
 
 Mở [Form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform),
-chọn **Track 3** và **L3 · Day26**.
+chọn **Track 3** và **L3 · Day24**.
